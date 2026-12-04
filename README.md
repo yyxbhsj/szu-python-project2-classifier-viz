@@ -25,9 +25,8 @@ the split already fixed in `main.py` (`random_state=42`), so both commands are
 deterministic.
 
 `SUBMISSION.md` (in Chinese) maps every item of the assignment's submission
-checklist to the file that satisfies it, and lists the two fields the author
-still has to fill in by hand (name/student ID on the report cover, repository
-link).
+checklist to the file that satisfies it, records the filled-in cover details
+(name, student ID, repository link) and the page budget of the report.
 
 ### What each file contributes
 
@@ -36,8 +35,8 @@ link).
 | `tasks.py` | The four required functions, plus `draw_frame` used by the extension. No model is fitted here: every figure is drawn from arrays `main.py` already computed, so a picture cannot disagree with the model it claims to show. |
 | `extension.py` | Task #4: replays the 301 saved `(W, b)` states onto one fixed probe grid and adds an animation. |
 | `outputs/` | Nine deliverables (six required + three extension files). |
-| `report.docx` / `report.pdf` | The written report (4 pages): figures, results, conclusion, reflections, and the contribution/reproduction checklist. Rebuilt by `python build_report.py` (needs `python-docx`, which is not part of the plotting requirements). |
-| `report-latex/` | The same report as a LaTeX project (`main.tex` + `figures/`), for Overleaf: upload the folder (or `report-latex.zip`) and compile with **XeLaTeX**. |
+| `report.pdf` | The written report: cover + **4 pages of body** + grading page, typeset with the course template (<https://github.com/ChaoFan996/Experiment-Report-Template-SZU>). |
+| `report-latex/` | The same report as a LaTeX project built on that template (`main.tex` + `figures/`), for Overleaf: upload the folder (or `report-latex.zip`) and compile with **XeLaTeX**. |
 
 ### Figure → question it answers
 

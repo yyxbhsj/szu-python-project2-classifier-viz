@@ -22,3 +22,11 @@ report-latex/*.out
 report-latex/*.xdv
 report-latex/*.fls
 report-latex/*.fdb_latexmk
+
+# local-only tooling and drafts
+report.docx
+build_report.py
+report-latex/main-mine.tex.bak
+report-latex/*.aux
+report-latex/*.log
+report-latex/*.out
