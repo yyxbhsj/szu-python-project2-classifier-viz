@@ -3,23 +3,23 @@
 代码、9 张图、报告（docx + pdf + Overleaf 源）都已完成，并且**互相一致**：报告里嵌的图
 就是用本包这份 `tasks.py` 跑出来的（我在同一环境重跑过两遍，9 个输出与报告中的图逐字节相同）。
 
-交之前只剩 **3 处只能你自己填** 的内容，见第一节。
+交之前 **没有必须填的空了**：姓名、学号、仓库链接都已写入并重新导出了 PDF，见第一节。
 
 ---
 
-## 一、还没完成的：只有 3 处人工填写
+## 一、个人信息与链接（已填好）
 
-| # | 位置 | 填什么 |
-| --- | --- | --- |
-| 1 | `report.docx` 第 1 页标题下 | 姓名、学号（日期已写 2026 年 12 月，可改） |
-| 2 | `report.docx` 末页「附」 | GitHub 仓库链接（红色那行末尾的下划线处） |
-| 3 | `report-latex/main.tex`（Overleaf 里） | 同第 1、2 项；改完重新编译一次 PDF |
+| # | 位置 | 内容 | 状态 |
+| --- | --- | --- | --- |
+| 1 | `report.docx` / `report.pdf` 第 1 页 | 姓名 游鸿华、学号 2025681035 | ✅ 已填 |
+| 2 | 报告末页「附」 | https://github.com/yyxbhsj/szu-python-project2-classifier-viz | ✅ 已填 |
+| 3 | `report-latex/main.tex` + `main.pdf` | 同上 | ✅ 已填，已用 XeLaTeX 重编译 |
 
-填 docx 的办法：Word 里直接双击下划线处输入即可；改完用「另存为 PDF」覆盖 `report.pdf`，
-或告诉我，我来改并重新导出。
+> 仓库是 **public**：报告里的链接要给助教点开，私有仓库对方打不开。若你想改成 private，
+> 到仓库 Settings → General → Danger Zone 改可见性，同时把报告里的链接换成别的交付方式（例如附件）。
 
-> 如果打算把代码传到 GitHub（提交要求把它列为建议项），仓库里放本包的全部内容即可，
-> `.gitignore` 已经排除 `.venv/`、`__pycache__/`、`.idea/`。
+各文件的提交范围由 `.gitignore` 控制：`.venv/`、`__pycache__/`、`.idea/`、`task-sources/`、
+`tasks_zh.py`、`tasks_original.py` 都不会进入仓库和压缩包。
 
 ---
 
@@ -33,7 +33,7 @@
 | 报告 **少于 5 页**（不含封面），否则 <6 分 | `report.docx` / `report.pdf`，实际 **4 页**（含页眉页码） | ✅ |
 | 每页有漂亮插图，且**本人部分用红色高亮**，否则 <6 分 | 报告 5 张图 + 每节末尾 1 段红色「本人实现」+ 末页红色贡献声明 | ✅ |
 | 注释/说明充分，否则 <6 分 | `tasks.py` 有 20 余处行内注释说明「为什么这样做」 | ⚠️ 见第三节 |
-| 代码放 GitHub 并在报告里给链接 | 报告末页已留链接位 | ⏳ 待你上传后填 |
+| 代码放 GitHub 并在报告里给链接 | https://github.com/yyxbhsj/szu-python-project2-classifier-viz（31 个文件，含 `report-latex.zip`） | ✅ |
 | 用 Overleaf 写报告 | `report-latex/` 源文件；根目录另有可直接上传的 `project2-overleaf.zip` | ✅ |
 
 评分构成（课程给出）：**代码 30 + 报告 70**，另有面试系数。报告 70 分里被点名的六件事——
@@ -92,6 +92,10 @@ python extension.py                         # Task #4 的 3 个文件 -> outputs
 **没有**（都不在提交范围内）：`tasks_zh.py`（中文详解版，学习用）、`tasks_original.py`（课程原始占位版本，对照用）、
 `.venv/`（10.5 MB 本地虚拟环境）、`.idea/`、`__pycache__/`、`task-sources/`（课程讲义 PDF）、`项目提交要求.png`。
 这些文件仍留在本地 `project2/` 目录里，不影响包内任何命令运行。
+
+**GitHub 仓库**比本包多一个 `report-latex.zip`（Overleaf 直传包），其余内容相同：
+<https://github.com/yyxbhsj/szu-python-project2-classifier-viz>。
+把它整包传到 Overleaf 后，编译器选 **XeLaTeX**，编译出来就是 `main.pdf` 那 4 页。
 
 ---
 

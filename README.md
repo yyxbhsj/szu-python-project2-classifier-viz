@@ -2,6 +2,8 @@
 
 Use Matplotlib to show what fitted classifiers predict on the Iris dataset. The supplied `main.py` prepares the data, fits the models and calls the plotting functions. Complete the four required functions in `tasks.py`, then add an explained extension of your choice.
 
+**Repository:** <https://github.com/yyxbhsj/szu-python-project2-classifier-viz>
+
 ## Submitted solution — reproduce in three steps
 
 The assignment brief is kept unchanged below this section; everything a grader
