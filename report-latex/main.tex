@@ -1,0 +1,193 @@
+% !TEX program = xelatex
+% Project 2 report — compile with XeLaTeX (Overleaf: Menu -> Compiler -> XeLaTeX).
+% Images live in ./figures, copied from ../outputs.
+\documentclass[11pt]{ctexart}
+
+\usepackage[a4paper,top=2.0cm,bottom=2.0cm,left=2.2cm,right=2.2cm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{mine}{HTML}{B01B1B}
+\definecolor{greytext}{HTML}{595959}
+
+\captionsetup{font=small,labelsep=space,textfont={color=greytext}}
+\setlist[itemize]{leftmargin=1.6em,itemsep=2pt,topsep=2pt,parsep=0pt}
+\linespread{1.12}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{3em}
+
+% "My contribution" paragraphs: red and bold (the brief asks for red highlighting).
+\newcommand{\mine}[1]{{\color{mine}\heiti #1}}
+
+\graphicspath{{figures/}}
+
+\begin{document}
+
+\begin{center}
+  {\heiti\LARGE 项目二：分类器决策几何的可视化}\\[6pt]
+  {\small\color{greytext} 姓名：游鸿华\quad
+   学号：2025681035\quad 日期：2026 年 12 月}
+\end{center}
+
+\section*{一、任务与方法}
+
+本项目不训练新模型，而是把 \texttt{main.py} 已拟合好的分类器“画”出来。Iris 数据集中，用花瓣长
+$x_3$、花瓣宽 $x_4$ 两个特征展示逻辑回归与随机森林的决策区域和逐类概率（任务一）；用萼片宽 $x_2$、
+花瓣长 $x_3$、花瓣宽 $x_4$ 三个特征展示 versicolor / virginica 二分类器的 0.5 概率平面与空间概率
+（任务二、三）；最后回放 301 组已保存的权重，观察边界随训练的变化（任务四）。
+
+评估设置为分层切分：105 行训练、45 行验证（\texttt{random\_state=42}），标准化器只用训练行拟合，
+验证行与探针共用同一变换。三个特征的二分类模型按讲义要求直接用原始厘米值拟合全部 100 朵非 setosa 花。
+二维探针网格为 $160\times120$，三维探针网格为 $9\times13\times9$，所有图片由
+\texttt{python main.py -{}-completed} 与 \texttt{python extension.py} 生成，可完整复现。
+
+\section*{二、任务一：二维决策区域与逐类概率}
+
+\begin{figure}[h]
+  \centering
+  \begin{minipage}{0.485\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{logistic_regions.png}
+  \end{minipage}\hfill
+  \begin{minipage}{0.485\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{forest_regions.png}
+  \end{minipage}
+  \caption{逻辑回归（左）与随机森林（右）的预测区域，叠放 45 朵验证花}
+\end{figure}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.94\textwidth]{logistic_probabilities.png}
+  \caption{逻辑回归的三类概率，三个面板共用 0--1 色标，虚线为 0.5 等值线}
+\end{figure}
+
+{\heiti 结果。}留出的 45 朵花上，逻辑回归 $41/45=91.1\%$，随机森林 $43/45=95.6\%$。
+图 1 说明两者在花瓣长 $x_3\approx4.5$--$5.5$ cm、花瓣宽 $x_4\approx1.2$--$1.7$ cm 的重叠带争夺同一批样本：
+线性模型只能用一条斜线分开两类，随机森林给出轴对齐的阶梯边界，并在 $(5.0,1.6)$ 附近留一个很小的“口袋”。
+逻辑回归的四个错误是 $(5.1,1.5)$、$(5.6,1.4)$、$(4.5,1.7)$ 三朵 virginica 被判成 versicolor，
+以及 $(5.0,1.7)$ 一朵 versicolor 被判成 virginica；随机森林只错后两朵。这一对样本本来就是互相越界的，
+说明 4.4 个百分点的差距来自边界形状，而不是特征信息本身。
+
+图 2 中概率随位置平滑变化，setosa 区域几乎没有歧义；重叠带内三个面板的概率都接近 $1/3$，
+0.5 等值线落点与图 1 的类别边界一致。随机森林的概率图呈块状，因为它输出的是叶节点类别频率，
+只取少数离散值。
+
+\mine{本人实现：两个函数共用一套配色，三类概率严格共享 0--1 色标与同一组等值线层级，
+概率列按 \texttt{model.classes\_} 取用而非默认列序，因此两种模型可以直接对比。}
+
+\section*{三、任务二、三：三维边界与三维概率}
+
+\begin{figure}[h]
+  \centering
+  \begin{minipage}{0.485\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{boundary_3d.png}
+  \end{minipage}\hfill
+  \begin{minipage}{0.485\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{probability_3d.png}
+  \end{minipage}
+  \caption{左：$P(\text{virginica})=0.5$ 的决策平面；右：$9\times13\times9$ 探针网格上的同一概率}
+\end{figure}
+
+拟合得到的系数为 $w_2=-0.607$、$w_3=2.795$、$w_4=2.437$、$b=-15.980$，因此 0.5 平面即
+\[ -0.607x_2 + 2.795x_3 + 2.437x_4 - 15.980 = 0 \]
+在 $(x_2,x_3)=(3.00,5.00)$ 处解得 $x_4=1.57$ cm，与讲义第 52 页的示例一致。图 3 左可见 versicolor
+集中在花瓣短而窄的左下区、virginica 在右上区，平面正好从两者之间穿过；图 3 右把同一模型在每个网格点的
+概率着色，颜色沿平面法向单调变化，两侧趋于饱和，说明概率完全由到平面的有符号距离决定。
+该模型在 100 个样本上准确率为 97\%（错 3 朵）。
+
+\mine{本人实现：平面不是手动摆的，而是由 \texttt{model.coef\_} / \texttt{intercept\_} 反解 $x_4$ 得到，
+换任何一组参数都会自动更新；探针网格覆盖数据边界并留出余量，色标固定在 0--1，
+观测花以外圈实心点叠在探针之上。}
+
+\section*{四、任务四：学习过程回放}
+
+要回答的问题是：决策边界是一次性到位，还是训练中逐渐旋转、平移？
+
+利用 \texttt{data/learning\_states.npz} 中的 301 组 $(W,b)$ 在固定网格上重新打分，全程不重新训练，
+得到图 4 的三个时刻与图 5 的曲线。第 0 轮权重接近 0，边界几乎是任意方向，训练/验证准确率同为 26.7\%；
+第 15 轮为 70.5\% / 68.9\%；第 300 轮为 97.1\% / 91.1\%。验证准确率在第 125 轮达到最高 95.6\%，
+之后缓慢回落到 91.1\%，而训练准确率继续升到 97.1\%，属于轻微过拟合。图 4 中花朵始终不动，变的只是
+$(W,b)$：边界在 0$\to$15 轮快速转动，15 轮之后只剩小幅平移，与曲线“前陡后平”一致。
+配套动画 \texttt{learning\_replay.gif} 把 61 帧连起来，可以直观看到这一过程。
+
+\mine{本人实现：回放逻辑与 \texttt{main.py} 使用同一套切分和同一个标准化器，因此图 4 的网格与图 1
+完全对齐；逐帧只更换 $(W,b)$，避免任何“重新训练”带来的不可复现性。}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{learning_replay.png}
+  \caption{同一探针网格用第 0、15、300 轮保存的 $(W,b)$ 重新打分，花的位置不变}
+\end{figure}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=0.66\textwidth]{accuracy_history.png}
+  \caption{保存状态在训练集（105 朵）与验证集（45 朵）上的准确率}
+\end{figure}
+
+
+\section*{五、结论}
+
+\begin{itemize}
+  \item 同一特征子集、同一划分下，随机森林验证准确率 95.6\%（43/45）高于逻辑回归 91.1\%（41/45），
+        但只差两个样本。
+  \item 准确率接近并不代表行为接近：逻辑回归是一条斜向直线边界，随机森林是轴对齐阶梯并带局部小口袋，
+        后者更贴合样本，也更易碎。
+  \item 两个模型的错误集中在 versicolor / virginica 的重叠带，该区域三类概率彼此接近，不存在占优的一类。
+  \item 二分类器的 0.5 等值面是一个平面，概率随到平面的有符号距离单调变化：面附近陡变、两侧饱和。
+  \item 学习回放显示边界是逐步转动的：第 0 轮几乎随机（26.7\%），第 15 轮 68.9\%，随后缓慢收敛；
+        验证准确率在第 125 轮见顶后回落，训练准确率仍在上升，是轻微过拟合。
+\end{itemize}
+
+\section*{六、体会}
+
+\begin{itemize}
+  \item 指标给出一个数，图给出“为什么”。91.1\% 与 95.6\% 听起来接近，但把两条边界叠在同一坐标系后，
+        假设差异一目了然。
+  \item 可视化的坑都在细节：标准化是否一致、三轴单位、概率列与类别顺序、色标是否统一。任何一处错了，
+        图仍然好看，含义却已经错了。
+  \item 三维图信息密度高但可读性受视角与遮挡限制；固定 0--1 色标、明确探针网格、用平面或切片作参照，
+        读者才能读出结论。
+  \item 把“拟合”和“画图”分开、让同一份 \texttt{region} / \texttt{probabilities} 数组既用于验证又用于出图，
+        是保证图文一致最省事的做法。
+\end{itemize}
+
+\section*{附：本人贡献、复现与交付清单}
+
+\mine{报告中的全部图与代码均由本人完成：\texttt{tasks.py} 中 \texttt{plot\_regions}、
+\texttt{plot\_probabilities}、\texttt{plot\_boundary\_3d}、\texttt{plot\_probability\_3d} 与
+\texttt{draw\_frame} 五个函数，\texttt{extension.py} 的回放/曲线/动画脚本，\texttt{README} 的复现说明，
+以及本报告。复现命令：\texttt{python -m pip install -r requirements.txt} $\to$
+\texttt{python main.py -{}-completed} $\to$ \texttt{python extension.py}，输出在 \texttt{outputs/}。
+代码仓库：\href{https://github.com/yyxbhsj/szu-python-project2-classifier-viz}%
+{\texttt{github.com/yyxbhsj/szu-python-project2-classifier-viz}}（GitHub 链接）。}
+
+\begin{center}
+\small
+\begin{tabular}{p{5.5cm} p{6.4cm} p{2.6cm}}
+  \toprule
+  输出文件（\texttt{outputs/}） & 内容 & 对应任务 \\
+  \midrule
+  \texttt{logistic\_regions.png}      & 逻辑回归的预测区域与验证花 & 任务一 \\
+  \texttt{logistic\_probabilities.png}& 逻辑回归三类概率（共用 0--1 色标） & 任务一 \\
+  \texttt{forest\_regions.png}        & 随机森林的预测区域与验证花 & 任务一 \\
+  \texttt{forest\_probabilities.png}  & 随机森林三类概率 & 任务一 \\
+  \texttt{boundary\_3d.png}           & P(virginica)=0.5 的三维平面 & 任务二 \\
+  \texttt{probability\_3d.png}        & 三维探针网格上的 P(virginica) & 任务三 \\
+  \texttt{learning\_replay.png}       & 第 0/15/300 轮状态的区域回放 & 任务四 \\
+  \texttt{accuracy\_history.png}      & 训练/验证准确率随轮次变化 & 任务四 \\
+  \texttt{learning\_replay.gif}       & 上述回放的 61 帧动画 & 任务四 \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\end{document}
+

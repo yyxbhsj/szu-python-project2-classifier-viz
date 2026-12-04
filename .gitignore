@@ -1,0 +1,24 @@
+# local venv created to run the project (not part of the submission)
+.venv/
+
+# Python byte-code
+__pycache__/
+*.py[cod]
+
+# OS / editor noise
+.idea/
+.DS_Store
+
+# lecture material and non-submitted study files
+task-sources/
+项目提交要求.png
+tasks_zh.py
+tasks_original.py
+
+# LaTeX by-products
+report-latex/*.aux
+report-latex/*.log
+report-latex/*.out
+report-latex/*.xdv
+report-latex/*.fls
+report-latex/*.fdb_latexmk
