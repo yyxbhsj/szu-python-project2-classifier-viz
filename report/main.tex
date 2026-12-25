@@ -9,9 +9,8 @@
 % ----------------------------
 % 中文与字体支持
 % ----------------------------
-\usepackage{fontspec}    % 字体支持
-\usepackage{xeCJK}       % 中文字体支持
-% 本机（Windows）没有 Noto，退回宋体；Overleaf 上仍用模板指定的 Noto Serif CJK SC
+\usepackage{fontspec}
+\usepackage{xeCJK}
 \IfFontExistsTF{Noto Serif CJK SC}
   {\setCJKmainfont{Noto Serif CJK SC}}
   {\setCJKmainfont{SimSun}}
@@ -37,7 +36,7 @@
 \usepackage{hyperref}    % 超链接（GitHub 地址）
 \hypersetup{hidelinks}
 
-\graphicspath{{figs/}}
+\graphicspath{{figures/}}
 \captionsetup{font=small,labelsep=space}
 \renewcommand{\figurename}{图}
 \setlength{\parindent}{2em}

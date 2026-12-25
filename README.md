@@ -27,7 +27,7 @@ extension.py              # 任务四扩展：状态回放、准确率曲线、G
 requirements.txt          # 依赖列表
 report/main.tex           # 实验报告 LaTeX 源文件（XeLaTeX 编译）
 report/main.pdf           # 实验报告 PDF（6 页：封面 + 正文 4 页 + 批阅页）
-report/figs/*.png         # 报告里嵌入的 7 张图
+report/figures/*.png      # 报告里嵌入的 7 张图
 ```
 
 与 project1 一样，仓库只放自己写的实现和报告；课程提供的 `main.py`、`data/learning_states.npz`、`data/learning_history.csv` 不随仓库分发，生成的 `outputs/` 也不提交。README、报告和源码注释用中文；为了与课程讲义及报告插图一致，图内的坐标轴、图例、标题和 `SAVED ...` 等程序输出保留英文。
@@ -80,4 +80,4 @@ forest validation accuracy 0.9555555555555556
 
 ## 报告
 
-实验报告见 [`report/main.pdf`](report/main.pdf)（共 6 页：封面 + 正文 4 页 + 批阅页；正文少于 5 页，本人实现部分用红色标出）。LaTeX 源文件为 [`report/main.tex`](report/main.tex)，图片在 `report/figs/`，用 **XeLaTeX** 编译。
+实验报告见 [`report/main.pdf`](report/main.pdf)（共 6 页：封面 + 正文 4 页 + 批阅页；正文少于 5 页，本人实现部分用红色标出）。LaTeX 源文件为 [`report/main.tex`](report/main.tex)，图片在 `report/figures/`，用 **XeLaTeX** 编译。
